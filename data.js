@@ -1,6 +1,16 @@
 const CATEGORIES = ["技术文章", "开发日志", "生活随笔", "摄影设计", "水处理"];
 const blogData = [
   {
+    "id": "post-20",
+    "title": "用 Bark 把 Codex 完成通知推送到 Apple Watch",
+    "date": "Jul 16, 2026",
+    "category": "技术文章",
+    "tags": [],
+    "cover": "",
+    "desc": "这套方案的链路是：",
+    "draft": false
+  },
+  {
     "id": "post-19",
     "title": "博客编辑器&Vibe Coding",
     "date": "May 22, 2026",
