@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f8fc">
+  <title>AoiStitcher · 免费开源的 Mac 照片拼图工具（MIT）</title>
+  <meta name="description" content="在 Mac 上用标准拼图、自由画布和长图拼接排版照片。整组拖入或直接选片，查看 16 组婚礼样片、操作指南和下载选项。">
+  <meta property="og:title" content="AoiStitcher · 把喜欢的照片拼在一起">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/share.jpg">
+  <meta property="og:image:alt" content="并肩漫步，一对新人牵手走过庄园的草坪">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css?v=3.3.0">
+  <script defer src="site.js?v=3.3.0"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="apple" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M17.1 1c.15 1.26-.45 2.6-1.13 3.4-.78.95-2.07 1.7-3.35 1.6-.2-1.28.45-2.57 1.15-3.38C14.55 1.7 16 .98 17.1 1ZM21 17.1c-.47 1.11-.69 1.61-1.29 2.55-.9 1.37-2.16 3.1-3.69 3.12-1.37.01-1.72-.89-3.61-.88-1.89.01-2.28.9-3.65.89-1.54-.01-2.73-1.55-3.59-2.92C2.71 16 2.36 11.52 3.91 9.13 5.01 7.45 6.75 6.47 8.4 6.47c1.68 0 2.74.91 4.13.91 1.34 0 2.17-.91 4.13-.91 1.45 0 2.98.79 4.08 2.16-3.59 1.98-3.14 7.04.26 8.47Z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.12c-3.2.69-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.48.11-3.06 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.75 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.77.12 3.06a4.48 4.48 0 0 1 1.18 3.1c0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.06.78 2.14v3.13c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 1.7 7M3.5 4v6h6"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M4 9a9 9 0 0 1 16-2m0-4v5h-5"/><rect x="6" y="11" width="12" height="9" rx="1" transform="rotate(15 12 15)"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18m0-9h9"/></symbol>
+    <symbol id="canvas" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V6c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="long" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 9h14m-14 6h14"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="mac" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M1.5 20h21"/></symbol>
+  </svg>
+  <a href="#main" class="skip">跳到正文</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#main"><img src="assets/icon.png" width="40" height="40" alt="">AoiStitcher</a>
+      <nav id="nav" aria-label="主导航">
+        <a href="#works">作品展示</a><a href="#modes">拼图功能</a><a href="#settings">项目与设置</a><a href="#guide">使用指南</a><a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://github.com/polo-aoi/AoiStitcher-Mac" class="repo"><svg><use href="#github"/></svg>GitHub</a>
+        <a class="pill compact" href="#download"><svg><use href="#download-icon"/></svg>下载<span> Mac 版</span></a>
+        <button type="button" id="toggle" aria-controls="nav" aria-expanded="false" aria-label="展开导航"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="eyebrow"><svg><use href="#mac"/></svg>macOS 原生拼图工具<span></span>免费开源 · MIT</p>
+          <h1>把喜欢的照片<br><em>拼在一起<svg viewBox="0 0 300 21" aria-hidden="true" preserveAspectRatio="none"><path d="M4 18Q98 -4 295 11Q118 5 4 18Z"/><path d="M36 18Q124 4 244 13" stroke-width="1.5" fill="none"/></svg></em>。</h1>
+          <p class="lead">把远景、特写和一个笑容，收进同一页。<br>用模板快速排版，或自由拼图、添加底图。<br>还可以把一整天的故事拼成长图。</p>
+          <div class="actions">
+            <a class="pill" href="#download"><svg><use href="#apple"/></svg>免费下载 Mac 版</a>
+            <a class="textlink" href="#modes">了解功能 <svg><use href="#arrow"/></svg></a>
+          </div>
+          <p class="compat">macOS 14.6 及以上　·　Apple Silicon 与 Intel</p>
+        </div>
+        <div class="demo" aria-label="试用自由画布">
+          <div class="print">
+            <div class="desk" id="desk">
+              <div id="paper"></div>
+              <button class="photo" type="button" aria-label="移动新人漫步照片" aria-describedby="instructions"><img src="assets/wedding/30.webp" width="1024" height="1536" alt="托斯卡纳庄园里，穿白色礼服的新人牵手走过草坪" draggable="false" fetchpriority="high"></button>
+              <button class="photo" type="button" aria-label="移动裙摆与脚步照片" aria-describedby="instructions"><img src="assets/wedding/32.webp" width="1024" height="1536" alt="同一刻，近看交握的手和掠过草地的裙摆" draggable="false" fetchpriority="high"></button>
+            </div>
+          </div>
+          <div class="tools" hidden>
+            <div class="swatches" role="group" aria-label="切换底图">
+              <span>底图</span>
+              <button data-paper="light" aria-label="枝叶投影" aria-pressed="true" title="枝叶投影"></button>
+              <button data-paper="sage" aria-label="鼠尾草绿绒纸" aria-pressed="false" title="鼠尾草绿绒纸"></button>
+              <button data-paper="gold" aria-label="香槟金箔纸" aria-pressed="false" title="香槟金箔纸"></button>
+              <button data-paper="linen" aria-label="自然褶皱棉纸" aria-pressed="false" title="自然褶皱棉纸"></button>
+              <button data-paper="wine" aria-label="枣红手工纸" aria-pressed="false" title="枣红手工纸"></button>
+              <button id="custom" aria-label="添加自己的底图" aria-pressed="false" title="选择本地图片作底图"><svg><use href="#plus"/></svg></button>
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" id="file" hidden>
+            </div>
+            <div class="edits">
+              <button id="turn" aria-label="旋转选中的照片" title="旋转选中的照片"><svg><use href="#rotate"/></svg></button>
+              <button id="reset-demo" aria-label="恢复初始排版和底图" title="恢复初始排版和底图"><svg><use href="#reset"/></svg></button>
+            </div>
+          </div>
+          <p id="instructions" class="demo-tip">
+            <span class="demo-tip-main">拖动照片，试试换一张底图</span>
+            <span class="demo-tip-note">自由拼图简单演示 · 实际软件支持更多功能，操作更流畅</span>
+            <span class="sr">。也可用方向键移动，选择的本地底图只在浏览器预览。</span>
+          </p>
+          <p id="change" role="status" class="sr"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap gallery" id="works" aria-labelledby="works-title">
+      <div class="gallery-head">
+        <div><h2 id="works-title">托斯卡纳婚礼</h2><span class="count">16 组拼图</span></div>
+        <div class="controls" hidden>
+          <button class="all" aria-expanded="false" aria-controls="works-list"><svg><use href="#grid"/></svg><span>查看全部</span></button>
+          <button class="circle prev" aria-label="上一页作品"><svg><use href="#right"/></svg></button>
+          <button class="circle next" aria-label="下一页作品"><svg><use href="#right"/></svg></button>
+        </div>
+      </div>
+      <div class="rail" id="works-list" role="group" aria-label="婚礼拼图作品，点开查看大图"></div>
+      <noscript><img src="assets/album/04.webp" alt="并肩漫步"></noscript>
+      <p class="gallery-note">从清晨的山谷到晚宴后的第一支舞，35 张照片拼成 16 组作品。点开任意一组看大图。</p>
+    </section>
+
+    <section id="modes" class="features section">
+      <div class="wrap">
+        <p class="overline">拼图功能</p><h2>选好照片，试试三种拼法。</h2>
+        <div class="tabs" role="group" aria-label="切换功能介绍" hidden>
+          <button aria-controls="free" aria-pressed="true"><svg><use href="#canvas"/></svg>自由画布</button>
+          <button aria-controls="standard" aria-pressed="false"><svg><use href="#grid"/></svg>标准拼图</button>
+          <button aria-controls="strip" aria-pressed="false"><svg><use href="#long"/></svg>长图拼接</button>
+        </div>
+        <div class="panels">
+          <article id="free" class="feature">
+            <div class="copy">
+              <h3>自由拼图，添一张底图</h3>
+              <p>把两张照片摊在午后的光影里。拖动照片摆位置，拉角点调整大小，拖顶部手柄旋转。照片交叠时，在右侧的「画布图层」里拖动排序。</p>
+              <p>在「纸张」里挑一张底图，或点「＋」导入自己的图片。想拼出两种纹理，右键点另一张纸，选「添加新纸张图层」。</p>
+              <button data-work="06" class="textlink">看「午后微光」的排版 <svg><use href="#arrow"/></svg></button>
+            </div>
+            <a class="shot" href="assets/ui/free.webp?v=16"><img src="assets/ui/free.webp?v=16" loading="lazy" alt="自由画布中，两张静物照片叠在枝叶投影底图上，右侧可调整画布比例、快捷排版和图层顺序" width="2272" height="1544"></a>
+          </article>
+          <article id="standard" class="feature">
+            <div class="copy">
+              <h3>用模板排好每一格</h3>
+              <p>用画布上方的加减按钮设定 1 到 16 格，再从右侧选模板。把戒指、捧花和穿鞋的瞬间并排放好，拖动分割线，就能给其中一张多留些空间。</p>
+              <p>把照片拖到另一格就能交换位置。选中照片后，可以在格子里调整取景，再用右侧滑块微调间距、留白和圆角。</p>
+              <button data-work="02" class="textlink">看「戒指与捧花」的排版 <svg><use href="#arrow"/></svg></button>
+            </div>
+            <a class="shot" href="assets/ui/grid.webp?v=16"><img src="assets/ui/grid.webp?v=16" loading="lazy" alt="标准拼图中，戒指、捧花和穿鞋前的照片横向等分成三格，右侧显示布局模板和画布样式" width="2272" height="1544"></a>
+          </article>
+          <article id="strip" class="feature">
+            <div class="copy">
+              <h3>从烛光晚宴到第一支舞</h3>
+              <p>先看烛光下的餐桌，再看庭院里的新人，最后定格在飞扬的裙摆。把三张照片纵向拼成长图，或横向排成长卷，拖动照片就能调整顺序。</p>
+              <p>四边可以分别留白。这张长图把照片间距设为 20 像素，底部留出 150 像素。打开「水印素材库」，就能在这里放上自己的签名或 Logo。</p>
+              <button data-work="13" class="textlink">看「第一支舞」长图 <svg><use href="#arrow"/></svg></button>
+            </div>
+            <a class="shot" href="assets/ui/long.webp?v=16"><img src="assets/ui/long.webp?v=16" loading="lazy" alt="烛光餐桌、舞池全景和裙摆特写纵向拼接，照片间距 20 像素，示例把底部留白设为 150 像素并放置了 Your Logo 水印" width="2272" height="1544"></a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="settings" class="settings section" aria-labelledby="settings-title">
+      <div class="wrap">
+        <p class="overline">项目与设置</p>
+        <h2 id="settings-title">每种拼法，都有顺手的操作。</h2>
+        <div class="settings-layout">
+          <div class="settings-intro">
+            <p>按 <kbd>⌘</kbd> + <kbd>,</kbd> 打开「设置」。在「操作与快捷键」里切换拼图工具，点「试用与设置…」，先用示例照片练一练。</p>
+          </div>
+          <div class="setting-switch" role="group" aria-label="选择要查看的设置" hidden>
+            <button type="button" aria-controls="settings-grid" aria-pressed="true">标准拼图</button>
+            <button type="button" aria-controls="settings-free" aria-pressed="false">自由画布</button>
+            <button type="button" aria-controls="settings-long" aria-pressed="false">长图拼接</button>
+            <button type="button" aria-controls="settings-storage" aria-pressed="false">存储管理</button>
+          </div>
+          <article class="setting-panel" id="settings-grid">
+            <div class="setting-copy">
+              <h3>换位置，还是换取景？</h3>
+              <dl>
+                <dt>交换照片</dt><dd>用左键把一张照片拖到另一格，两张照片就会互换位置。</dd>
+                <dt>调整取景</dt><dd>在格子里按住右键拖动，只移动框内的照片。用触控板时，也可以改成按住空格再拖动。</dd>
+                <dt>缩放选中的照片</dt><dd>点一下照片，滚动鼠标滚轮或在触控板上双指捏合。</dd>
+              </dl>
+            </div>
+            <a class="shot" href="assets/settings/controls-grid.png?v=16" data-title="标准拼图 · 操作与快捷键"><img src="assets/settings/controls-grid.png?v=16" width="1408" height="1148" loading="lazy" alt="标准拼图设置。框内移动图片可选右键拖动或按键加左键，下方列出交换和缩放操作。"></a>
+          </article>
+          <article class="setting-panel" id="settings-free">
+            <div class="setting-copy">
+              <h3>挪动照片，或移动整张画布</h3>
+              <dl>
+                <dt>移动</dt><dd>左键拖动照片，右键拖动画布。也可以把拖动画布改成按住空格再拖动。</dd>
+                <dt>缩放与平移</dt><dd>默认用滚轮缩放，用触控板双指滚动平移。两种操作可以分开设置。按 <kbd>Q</kbd> 让画布居中并适合窗口。</dd>
+                <dt>新纸张适配</dt><dd>「完整适配」保留整张纸。「铺满画布」会填满背景，边缘可能被裁切。</dd>
+              </dl>
+            </div>
+            <a class="shot" href="assets/settings/controls-free.png?v=16" data-title="自由画布 · 操作与快捷键"><img src="assets/settings/controls-free.png?v=16" width="1408" height="1148" loading="lazy" alt="自由画布设置。滚轮用于缩放，触控板双指滚动用于平移，下方可选新纸张适配方式。"></a>
+          </article>
+          <article class="setting-panel" id="settings-long">
+            <div class="setting-copy">
+              <h3>顺着长图看，停下来放大</h3>
+              <dl>
+                <dt>浏览长图</dt><dd>默认滚动鼠标滚轮或在触控板上双指滚动，就能沿着长图查看。左键拖动照片可以调整顺序。</dd>
+                <dt>临时放大</dt><dd>滚轮设为「平移查看」时，按住右键再拨滚轮就能缩放。松开右键，继续平移。</dd>
+                <dt>回到全图</dt><dd>在画布上按 <kbd>Q</kbd>，让整张长图重新居中，适合当前窗口。</dd>
+              </dl>
+            </div>
+            <a class="shot" href="assets/settings/controls-long.png?v=16" data-title="长图拼接 · 操作与快捷键"><img src="assets/settings/controls-long.png?v=16" width="1408" height="1148" loading="lazy" alt="长图拼接设置。鼠标滚轮默认平移，按住右键滚动可临时缩放，按 Q 适合窗口。"></a>
+          </article>
+          <article class="setting-panel" id="settings-storage">
+            <div class="setting-copy">
+              <h3>项目和素材分别存在哪里？</h3>
+              <dl>
+                <dt>项目库</dt><dd>新项目记录原片的位置、顺序、分组和导出记录。原片留在原处，备份时要单独保存。</dd>
+                <dt>素材库</dt><dd>纸张和水印会复制到库里。在「设置 → 存储管理」点「迁移素材库…」，可以把两者一起移到外置硬盘。</dd>
+                <dt>预览缓存</dt><dd>可限制磁盘占用或选择「仅用内存」。清理可重建的预览不会删除原片，也不影响导出画质。</dd>
+              </dl>
+              <a class="textlink" href="#storage-faq">查看备份和迁移方法 <svg><use href="#arrow"/></svg></a>
+            </div>
+            <a class="shot" href="assets/settings/storage.png?v=16" data-title="存储管理 · 素材库、项目库与预览缓存"><img src="assets/settings/storage.png?v=16" width="1408" height="1148" loading="lazy" alt="存储管理设置。顶部是迁移素材库入口，下面分别显示纸张、水印、项目和预览缓存的磁盘占用。"></a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="guide" aria-labelledby="guide-title">
+      <p class="overline">使用指南</p>
+      <h2 id="guide-title">从选片到出图，四步就好。</h2>
+      <ol class="steps">
+        <li>
+          <h3>导入照片</h3>
+          <p>把照片或文件夹拖到首页的「创建图片项目」。双击项目卡片可以继续选片，按空格键预览，按方向键切换。只想拼几张？直接把照片拖到首页右侧的拼图工具上。</p>
+          <a href="assets/ui/home.webp?v=16" class="shot"><img src="assets/ui/home.webp?v=16" alt="首页左侧可以创建图片项目，右侧可以直接开始拼图，下方是托斯卡纳婚礼演示项目。" loading="lazy" width="2272" height="1404"></a>
+        </li>
+        <li>
+          <h3>挑出照片，按需分组</h3>
+          <p>在「项目素材」里按住 <kbd>⌘</kbd> 点选，或框选多张照片。想把它们留作一组，按回车键或点「拼一组」。也可以跳过分组，直接进入任一拼图工具。</p>
+          <a href="assets/ui/library.webp?v=16" class="shot"><img src="assets/ui/library.webp?v=16" alt="在项目素材中选中两张柏树长廊的照片，右侧显示照片组和「拼一组」按钮。" loading="lazy" width="2272" height="1404"></a>
+        </li>
+        <li>
+          <h3>整组拖入，或选几张直接拼</h3>
+          <p>在左侧「素材」栏切换筛选。已分组的照片可以整组拖入，未分组的照片也能选好后直接拖到画布上。</p>
+          <div class="setting-switch route-switch" role="group" aria-label="查看两种添加照片的方法" hidden>
+            <button type="button" aria-controls="grouped-guide" aria-pressed="true">已分组</button>
+            <button type="button" aria-controls="loose-guide" aria-pressed="false">未分组</button>
+          </div>
+          <figure id="grouped-guide">
+            <figcaption><strong>已分组</strong>　按住照片组上方的「拖动整组」，拖到画布上，就能一次放入整组照片。</figcaption>
+            <a href="assets/ui/canvas.webp?v=16" class="shot" data-title="已分组 · 拖动整组"><img src="assets/ui/canvas.webp?v=16" alt="自由画布左侧的素材栏筛选为已分组，蓝框内是可整组拖入的两张柏树长廊照片。" loading="lazy" width="2272" height="1544"></a>
+          </figure>
+          <figure id="loose-guide">
+            <figcaption><strong>未分组</strong>　直接拖入一张照片，或按住 <kbd>⌘</kbd> 点选多张，从选中的任一张拖到画布上，无需建组。</figcaption>
+            <a href="assets/ui/loose.webp?v=16" class="shot" data-title="未分组 · 选好照片直接拖入"><img src="assets/ui/loose.webp?v=16" alt="自由画布左侧筛选为未分组，两张单独选中的柏树长廊照片有蓝框，画布上已排好这两张照片。" loading="lazy" width="2272" height="1544"></a>
+          </figure>
+        </li>
+        <li>
+          <h3>调整画面，导出成品</h3>
+          <p>以自由画布为例，拖动照片调整位置，在「纸张」里挑一张底图。右键点照片，选「裁剪与水印…」，可裁剪、拉直或加水印。点「应用裁剪」回到画布。</p>
+          <p>在「导出图片」旁设置尺寸和格式，导出 PNG 或 JPEG。离开项目前，记得把需要的排版导出成图片。</p>
+          <a href="assets/ui/crop.webp?v=16" class="shot"><img src="assets/ui/crop.webp?v=16" alt="裁剪与水印窗口中，柏树长廊的横幅照片打开了三分网格，右侧可调整比例、拉直照片或添加水印。" loading="lazy" width="2120" height="1440"></a>
+        </li>
+      </ol>
+    </section>
+    <section class="wrap section faq" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="overline">常见问题</p>
+        <h2 id="faq-title">使用前的小提示</h2>
+        <a class="textlink" href="https://github.com/polo-aoi/AoiStitcher-Mac/issues">反馈问题 <svg><use href="#external"/></svg></a>
+      </div>
+      <div>
+        <details id="installation">
+          <summary>三个下载包怎么选？怎么安装？</summary>
+          <p>第一次使用，想直接选纸张，可以下载含素材版。只用自己的素材，下载纯净版。两个软件包功能相同，任选一个解压，把 AoiStitcher.app 拖到「应用程序」即可。</p>
+          <p>已有软件，只想添加这套纸张，单独下载纸张素材包。含素材版已内置这 70 张纸，无需重复导入。<a href="#download">查看下载选项</a></p>
+          <p>3.3.0 使用本机临时签名，未经 Apple 公证。首次打开时，macOS 可能提示无法验证开发者。请先核对下载来源和<a href="https://github.com/polo-aoi/AoiStitcher-Mac/releases/download/v3.3.0/AoiStitcher-3.3.0-SHA256SUMS.txt">文件校验值</a>。</p>
+        </details>
+        <details id="project-faq">
+          <summary>照片会上传吗？项目会自动保存什么？</summary>
+          <p>选片、排版和导出都在 Mac 本地完成。新项目自动记录原片路径、照片顺序、分组和导出记录，原片保留在原来的文件夹。下次双击首页的项目卡片，就能继续选片。</p>
+          <p>未导出的排版和「直接开始拼图」中的临时素材只保留到本次编辑结束。需要保留的成品，请先导出到自己选择的文件夹。</p>
+        </details>
+        <details id="storage-faq">
+          <summary>怎样备份项目、迁移素材库？</summary>
+          <p><strong>备份项目</strong>　打开「设置 → 存储管理」，点「项目库」右侧的图标，在访达中找到项目资料。备份时请分别保存项目资料、原片和导出成品。原片移位后，可右键点首页项目卡片，选「修复项目…」。</p>
+          <p><strong>迁移素材</strong>　导入的纸张和水印会复制到素材库，默认保存在系统盘。点「迁移素材库…」，选择外置硬盘上的上级文件夹，确认后两库会一起迁移。项目库、原片、预览缓存和导出位置保持原位。</p>
+          <p>迁移成功后默认保留原库。确认新库能正常使用后，再决定是否清理旧库。使用外置素材时请连接硬盘。</p>
+        </details>
+        <details id="papers-faq">
+          <summary>怎样导入纸张包或自己的底图？</summary>
+          <p>作者用 AI 制作了这套纸张，共 7 类、70 张 PNG，已授权用于拼图创作。标准拼图和自由画布共用同一个纸张库，导入一次即可。</p>
+          <p>先解压纸张包，在右侧「纸张」中点「导入文件夹…」。已有纸张时，点「＋ → 导入文件夹…」。选择喜欢的分类或整个文件夹，点「添加到纸张库」。想用自己的照片做底图，选「导入图片…」。</p>
+        </details>
+        <details>
+          <summary>鼠标和触控板的操作能分别设置吗？</summary>
+          <p>可以。在「设置 → 操作与快捷键」选择拼图工具。自由画布和长图拼接可以分别设置滚轮和双指滚动，标准拼图可以更改框内取景的拖动方式。点「快捷键说明」能查看当前操作。</p>
+        </details>
+        <details>
+          <summary>能给不同的拼图方式设不同的导出尺寸吗？</summary>
+          <p>在「设置 → 导出」里分别选择三种工具的长边或短边、像素和文件格式，点「保存」。三种工具共用一个导出文件夹，也可以跟随上次导出的位置。</p>
+        </details>
+        <details>
+          <summary>在哪里看源码？MIT 允许商用吗？</summary>
+          <p>AoiStitcher 源码采用 <a href="https://github.com/polo-aoi/AoiStitcher-Mac/blob/v3.3.0/LICENSE">MIT License</a>，允许使用、修改、再发布和商用。分发副本或软件的实质性部分时，请保留版权声明和许可证文本。照片、纸张、截图和品牌标识等素材另行授权。</p>
+          <p>可以在 <a href="https://github.com/polo-aoi/AoiStitcher-Mac">GitHub 仓库</a> 查看源码、点亮星标或提交建议。也可以打开「关于 AoiStitcher」，选择「请我喝杯咖啡」。</p>
+        </details>
+      </div>
+    </section>
+    <section class="download section" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <img src="assets/icon.png" alt="" width="76" height="76" loading="lazy">
+        <h2 id="download-title">AoiStitcher for Mac</h2>
+        <p class="download-compat"><span>MIT 开源 · 软件可商用</span><span>macOS 14.6 及以上 · Apple Silicon 与 Intel</span></p>
+        <ul class="downloads" aria-label="GitHub Releases 中的下载选项">
+          <li>
+            <h3><svg aria-hidden="true"><use href="#mac"/></svg>纯净版</h3>
+            <p>完整软件，无内置素材。可导入自己的底图和水印。</p>
+            <code>AoiStitcher-3.3.0-Universal.zip</code>
+            <a class="package" href="https://github.com/polo-aoi/AoiStitcher-Mac/releases/download/v3.3.0/AoiStitcher-3.3.0-Universal.zip"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载纯净版 · 9.1 MB</a>
+          </li>
+          <li>
+            <h3><svg aria-hidden="true"><use href="#layers"/></svg>独立纸张包</h3>
+            <p>已有软件？单独下载作者用 AI 制作的 70 张纸，解压后按需导入。</p>
+            <code>AoiStitcher-AI-Papers-70.zip</code>
+            <a class="package" href="https://github.com/polo-aoi/AoiStitcher-Mac/releases/download/v3.3.0/AoiStitcher-AI-Papers-70.zip"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载纸张包 · 156 MB</a>
+          </li>
+          <li class="bundle">
+            <h3><svg aria-hidden="true"><use href="#canvas"/></svg>含素材版<span>首次使用推荐</span></h3>
+            <p>完整软件，内置同一套 70 张纸。打开就能用，无需另下纸张包。</p>
+            <code>AoiStitcher-3.3.0-<span>Universal-With-Papers.zip</span></code>
+            <a class="package" href="https://github.com/polo-aoi/AoiStitcher-Mac/releases/download/v3.3.0/AoiStitcher-3.3.0-Universal-With-Papers.zip"><svg aria-hidden="true"><use href="#download-icon"/></svg>下载含素材版 · 165 MB</a>
+          </li>
+        </ul>
+        <div class="actions">
+          <a class="pill" href="https://github.com/polo-aoi/AoiStitcher-Mac/releases"><svg><use href="#download-icon"/></svg>前往 GitHub Releases</a>
+          <a class="textlink" href="#installation">安装说明 <svg><use href="#arrow"/></svg></a>
+        </div>
+        <p class="note"><a href="https://github.com/polo-aoi/AoiStitcher-Mac/releases/tag/v3.3.0">AoiStitcher v3.3.0</a>　·　<a href="https://github.com/polo-aoi/AoiStitcher-Mac/releases/download/v3.3.0/AoiStitcher-3.3.0-SHA256SUMS.txt">SHA-256 校验值</a>　·　<a href="https://github.com/polo-aoi/AoiStitcher-Mac">查看源码</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 AoiStitcher</span><span>托斯卡纳婚礼样片由 GPT-Image-2.6 Sunburst 生成，拼图由 AoiStitcher 制作。</span><a href="#main">返回顶部 ↑</a></footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <h2 id="viewer-title"></h2>
+      <button class="circle" aria-label="关闭预览" id="dismiss" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="stage">
+      <button class="circle prev" aria-label="上一组"><svg><use href="#right"/></svg></button>
+      <div class="preview"></div>
+      <button class="circle next" aria-label="下一组"><svg><use href="#right"/></svg></button>
+    </div>
+    <div class="viewer-footer">
+      <p id="caption" aria-live="polite"></p>
+    </div>
+  </dialog>
+</body>
+</html>
